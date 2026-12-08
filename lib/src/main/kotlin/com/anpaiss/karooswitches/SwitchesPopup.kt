@@ -32,6 +32,8 @@ object SwitchesPopup {
     private const val COLOR_OFF = "#C62828"   // white on it = 5.6:1
     private const val COLOR_UNKNOWN = "#616161"
     private const val COLOR_STEP = "#1565C0"   // the −15/−5/+5/+15 buttons of a time
+    // The Karoo's radar bar on the left edge (cars behind) stays visible (Andrea, 8/12/2026)
+    private const val RADAR_STRIP = 0.12f
 
     private val handler = Handler(Looper.getMainLooper())
     private var current: View? = null
@@ -141,14 +143,16 @@ object SwitchesPopup {
             })
         }
 
+        // Right of the radar strip, with the 4 % margin kept on the right
+        val width = context.resources.displayMetrics.widthPixels
         val params = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.MATCH_PARENT,
+            width - (width * (RADAR_STRIP + 0.04f)).toInt(),
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            gravity = Gravity.TOP or Gravity.END
             y = dp(40f).toInt()
             horizontalMargin = 0.04f
         }
