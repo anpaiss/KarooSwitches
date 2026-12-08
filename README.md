@@ -102,7 +102,7 @@ The signature-level permission comes from the library manifest. RideStats finds
 every provider guarded by it, so a new extension appears there without a change
 to RideStats; nothing is backed up until the rider turns it on.
 
-## One popup at a time (0.4.0)
+## One popup at a time (0.4.0; make way 0.5.0)
 
 `popupturn.PopupTurn` keeps the overlay popups of our extensions from covering
 each other: a popup asks for the turn, waits while another one is on screen,
@@ -120,6 +120,17 @@ others only until then. Two requests at once: the higher priority first (inReach
 alarm > MTA > battery > POI > plan > messages). A waiting request is looked at
 again every second and dropped once `stillWanted` says no or `maxWaitMs` is over.
 The decision is pure Kotlin in `PopupTurnLogic`, unit-tested.
+
+Since 0.5.0 an urgent popup (priority 50 or more: MTA, ice, inReach alarm) does
+not wait behind a phone message (priority 10 or less): it claims at once, and
+the message popup makes way. The message side passes `onYield`, which closes its
+popup (and so ends in `done()`); a popup without it never makes way. `request`
+also takes an optional `outcome`, called once with how the request ended
+(`SHOWN` / `DROPPED` / `CANCELLED`, the wait, and the popup it asked to make way).
+
+```kotlin
+val turn = PopupTurn(context, "notifybridge.message", onYield = { closePopup() }) { log(it) }
+```
 
 ## Build and publish
 
