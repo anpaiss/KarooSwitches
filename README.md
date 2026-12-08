@@ -136,3 +136,5 @@ credentials: `gpr.user` / `gpr.key` (a token with `read:packages`; the
 publisher's needs `write:packages`) from `local.properties`, the user's
 `gradle.properties`, or `GPR_USER` / `GPR_TOKEN` in the CI. Bump `version`
 here, publish, bump the dependency line in each host.
+
+KarooSwitches is an independent project, not affiliated with or endorsed by SRAM or Hammerhead. Hammerhead and Karoo are trademarks of SRAM, LLC.
