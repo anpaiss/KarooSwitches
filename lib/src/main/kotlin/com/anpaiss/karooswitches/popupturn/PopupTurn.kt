@@ -91,7 +91,12 @@ class PopupTurn(
         main.post { logic.request(priority, holdMs, maxWaitMs, stillWanted, outcome, show) }
     }
 
-    fun done() { main.post { logic.done() } }
+    /** On the main thread it runs at once: posted, it could run after a request already
+     *  queued (a new message while ours closes, also inside onYield), which would show
+     *  on our turn and then lose it, leaving its view on screen. */
+    fun done() {
+        if (Looper.myLooper() == Looper.getMainLooper()) logic.done() else main.post { logic.done() }
+    }
 
     /** Gives the turn back and stops listening (service destroyed). */
     fun close() {
