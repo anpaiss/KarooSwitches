@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn as bitmaps by PanelView; one layout per combination because the Karoo does not apply setViewVisibility. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/kp_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#000000">
+    <ImageView android:id="@+id/kp_top" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitXY" android:contentDescription="@null" />
+    <!-- the line between the panels: its own colour, the banner band keeps the panel background -->
+    <FrameLayout android:id="@+id/kp_gap" android:layout_width="match_parent" android:layout_height="@dimen/kp_row_gap" android:background="#424242" />
+    <ImageView android:id="@+id/kp_bottom" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitXY" android:contentDescription="@null" />
+</LinearLayout>

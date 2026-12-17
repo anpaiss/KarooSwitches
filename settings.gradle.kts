@@ -28,3 +28,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "KarooSwitches"
 include(":lib")
+include(":panels")

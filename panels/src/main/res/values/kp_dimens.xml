@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- free for the navigation's "next cue" banner (as BigFields' banner_band) -->
+    <dimen name="kp_banner_band">100px</dimen>
+    <!-- the line between the two panels of a page -->
+    <dimen name="kp_row_gap">4px</dimen>
+</resources>
