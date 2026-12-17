@@ -248,14 +248,16 @@ object PanelView {
 
     /**
      * One panel in a field; [band] true leaves the navigation banner's room under it; [tap] the whole field's
-     * action, set again on every update (a reused view keeps no stale one).
+     * action, none in the profile editor's preview.
      */
     fun field(context: Context, p: PanelModel, band: Boolean, tap: PendingIntent? = null): RemoteViews {
         NumberRenderer.init(context)
         return RemoteViews(context.packageName, if (band) R.layout.kp_panel_field_band else R.layout.kp_panel_field).apply {
             setInt(R.id.kp_root, "setBackgroundColor", PanelInk(p.night).bg)
             setImageViewBitmap(R.id.kp_top, bitmap(p, scaleFor(p.w * p.h)))
-            setOnClickPendingIntent(R.id.kp_root, tap)   // null clears an older one (Antigravity, Stili 03)
+            // Only with an action: a null one still makes the field clickable, and then it swallows the touch the
+            // Karoo profile editor needs to replace or delete the field (17/12/2026)
+            tap?.let { setOnClickPendingIntent(R.id.kp_root, it) }
         }
     }
 
@@ -272,7 +274,9 @@ object PanelView {
             setInt(R.id.kp_gap, "setBackgroundColor", k.separator)
             setImageViewBitmap(R.id.kp_top, bitmap(top, scale))
             setImageViewBitmap(R.id.kp_bottom, bitmap(bottom, scale))
-            setOnClickPendingIntent(R.id.kp_root, tap)   // null clears an older one (Antigravity, Stili 03)
+            // Only with an action: a null one still makes the field clickable, and then it swallows the touch the
+            // Karoo profile editor needs to replace or delete the field (17/12/2026)
+            tap?.let { setOnClickPendingIntent(R.id.kp_root, it) }
         }
     }
 }
