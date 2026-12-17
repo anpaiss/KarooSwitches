@@ -10,7 +10,7 @@ plugins {
 // COERENTI"). A module of its own, not inside :lib, so the switches' permissions and receiver stay out of the
 // extensions that only draw panels (Antigravity, Stili 02).
 group = "com.github.anpaiss"
-version = "0.1.0"
+version = "0.1.1"
 
 android {
     namespace  = "com.anpaiss.karoopanels"

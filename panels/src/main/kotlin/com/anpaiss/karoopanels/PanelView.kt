@@ -30,7 +30,7 @@ class PanelGraph(
     val ahead: Boolean = false,
     val spanLabels: List<String> = emptyList(),
     val note: String = "",
-    /** How many points a full graph holds (the window of the last minutes); fewer points draw from the left. */
+    /** How many points a full graph holds (the window of the last minutes); fewer points leave the left empty, the newest at the right. */
     val slots: Int = 0,
 ) {
     override fun equals(other: Any?) = other is PanelGraph && lo == other.lo && hi == other.hi && avg == other.avg &&
@@ -255,7 +255,7 @@ object PanelView {
         return RemoteViews(context.packageName, if (band) R.layout.kp_panel_field_band else R.layout.kp_panel_field).apply {
             setInt(R.id.kp_root, "setBackgroundColor", PanelInk(p.night).bg)
             setImageViewBitmap(R.id.kp_top, bitmap(p, scaleFor(p.w * p.h)))
-            tap?.let { setOnClickPendingIntent(R.id.kp_root, it) }
+            setOnClickPendingIntent(R.id.kp_root, tap)   // null clears an older one (Antigravity, Stili 03)
         }
     }
 
@@ -272,7 +272,7 @@ object PanelView {
             setInt(R.id.kp_gap, "setBackgroundColor", k.separator)
             setImageViewBitmap(R.id.kp_top, bitmap(top, scale))
             setImageViewBitmap(R.id.kp_bottom, bitmap(bottom, scale))
-            tap?.let { setOnClickPendingIntent(R.id.kp_root, it) }
+            setOnClickPendingIntent(R.id.kp_root, tap)   // null clears an older one (Antigravity, Stili 03)
         }
     }
 }
