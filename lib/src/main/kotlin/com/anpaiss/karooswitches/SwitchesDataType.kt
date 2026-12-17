@@ -8,6 +8,7 @@ import com.anpaiss.karoopanels.Align
 import com.anpaiss.karoopanels.NumberFont
 import com.anpaiss.karoopanels.PanelLayout
 import com.anpaiss.karoopanels.PanelModel
+import com.anpaiss.karoopanels.PanelNight
 import com.anpaiss.karoopanels.PanelTheme
 import com.anpaiss.karoopanels.PanelView
 import io.hammerhead.karooext.extension.DataTypeImpl
@@ -43,19 +44,22 @@ class SwitchesDataType(extension: String) : DataTypeImpl(extension, "switches") 
         val (w, h) = config.viewSize
         /**
          * The panels' look, the same in every extension of ours (Andrea 17/12/2026, "stili COERENTI"): white by day,
-         * black at night as the Karoo; ON green, OFF red, a warning orange, an unknown state grey.
+         * black at night as the Karoo; ON a green edge, OFF red, a warning orange, an unknown state grey.
          */
+        var night = PanelTheme.isNight(context.resources.configuration)
         fun show(caption: String, text: String, zone: Int?, missing: Boolean = false) {
             val m = PanelModel(w = w, h = h, wants = PanelLayout.Wants(side = false, bar = false, graph = false),
                 title = caption, text = text, template = "OFF", align = Align.CENTER, font = NumberFont.CONDENSED,
-                digitH = 0f, textZone = zone, missing = missing, side = emptyList(), bar = null, graph = null, edge = null,
-                split = null, night = PanelTheme.isNight(context.resources.configuration))
+                digitH = 0f, textZone = zone, missing = missing, side = emptyList(), bar = null, graph = null, edge = zone,
+                split = null, night = night)
             emitter.updateView(PanelView.field(context, m.copy(digitH = PanelView.digitHeight(context, m)), band = false, tap = tap))
         }
         val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
         scope.launch {
             emitter.onNext(UpdateGraphicConfig(showHeader = false))
-            Switches.changes.collect {
+            // a switch changed, or the day turned to night (the host sets PanelNight, Antigravity Stili 05)
+            kotlinx.coroutines.flow.combine(Switches.changes, PanelNight.of(context, config.preview)) { _, n -> n }.collect { n ->
+                night = n
                 val own = SwitchesClient.own(context)
                 when {
                     !Settings.canDrawOverlays(context) -> show(appName, "ALLOW OVERLAY", 4)
