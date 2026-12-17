@@ -9,7 +9,7 @@ plugins {
 // Coordinates com.github.anpaiss:karooswitches, the same for publishToMavenLocal
 // and for GitHub Packages (which rejects uppercase artifact ids).
 group = "com.github.anpaiss"
-version = "0.5.2"
+version = "0.5.3"
 
 android {
     namespace  = "com.anpaiss.karooswitches"
@@ -31,6 +31,7 @@ android {
 }
 
 dependencies {
+    api(project(":panels"))   // the Switches field in the panels' look (karoopanels)
     // Provided by the host extension: every one of ours ships karoo-ext already.
     compileOnly(libs.hammerhead.karoo.ext)
     compileOnly(libs.kotlinx.coroutines.android)
