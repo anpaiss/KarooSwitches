@@ -10,7 +10,7 @@ plugins {
 // COERENTI"). A module of its own, not inside :lib, so the switches' permissions and receiver stay out of the
 // extensions that only draw panels (Antigravity, Stili 02).
 group = "com.github.anpaiss"
-version = "0.1.1"
+version = "0.1.3"
 
 android {
     namespace  = "com.anpaiss.karoopanels"
@@ -36,6 +36,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.core)   // ResourcesCompat.getFont: not every host has androidx.core
+    implementation(libs.kotlinx.coroutines.android)   // PanelNight's flow (every host ships it; the higher version wins)
     testImplementation(libs.junit)
 }
 
